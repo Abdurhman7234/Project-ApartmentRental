@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Skyline Pro | Apartment Returns Management</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/ApartmentReturns.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div id="sidebar"></div>
+    <!-- Header -->
+    <header class="header">
+      <div class="search-container">
+        <span class="material-symbols-outlined">search</span>
+        <input
+          class="search-input"
+          id="searchReturn"
+          placeholder="Search Return records..."
+          type="text"
+        />
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+        <div class="user-profile">
+          <img
+            alt="Admin"
+            class="avatar"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwWRU9bWTiNMVdauB-ipOKhigZB8McR7eEoAHJr7ZbwV2ljgamzqACQvsMSMo-ShC8bkrKphARKvim8NjrZPfNJaXiJwxx9gUtmGr29AzTE85fmjEg6O2s3BIjujT85RKd7MA2jT9VOKU8q8tXPqB6Dk6YXfYCcjz8lgyipA7tLLOTQvC_70SqBFfrFKfE2Cb7BMm3tdSReaD8F1GZF_2fudFbpCwB8_Lqlwfbj3YV2BJvJBfejZXxQyWqI260shr54wRBG7tBeffZ"
+          />
+          <span class="user-name">Admin</span>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main>
+      <div class="content-container">
+        <div class="page-header">
+          <div>
+            <h2>Apartment Returns Management</h2>
+          </div>
+          <button class="btn-primary" onclick="openModal()">
+            <span class="material-symbols-outlined">add</span>
+            Add Return
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-responsive">
+            <table id="returnTable">
+              <thead>
+                <tr style="white-space: nowrap">
+                  <th>Return ID</th>
+                  <th>Booking ID</th>
+                  <th>Actual Return Date</th>
+                  <th>Final Check Notes</th>
+                  <th>Additional Charges</th>
+                  <th>Total Due Amount</th>
+                  <th>Total Remaining</th>
+                  <th>Refund Amount</th>
+                  <th>Handled By User ID</th>
+                  <th style="text-align: right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="returnTableBody">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <span class="material-symbols-outlined" style="font-size: 32px"
+                >group_off</span
+              >
+            </div>
+            <p style="font-weight: 500">No Returns found.</p>
+            <p style="font-size: 12px; color: #94a3b8">
+              Try adjusting your search or add a new record.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Modal -->
+    <div class="modal-overlay modal-hidden" id="modal">
+      <div class="modal-container" id="modal-container">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title" id="modalTitle">
+              Process Apartment Return
+            </h3>
+            <p class="modal-subtitle">
+              Finalize lease closure and property handback
+            </p>
+          </div>
+          <button class="close-btn" onclick="closeModal()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="modal-body no-scrollbar">
+          <div class="form-group">
+            <label class="label">Search Booking Identity</label>
+            <div class="input-row">
+              <div class="input-with-icon">
+                <span class="material-symbols-outlined">search</span>
+                <input
+                  class="input-field"
+                  id="searchBookingID"
+                  placeholder="Enter Booking ID (e.g.1,2)"
+                  type="text"
+                />
+              </div>
+              <button class="btn-secondary" onclick="searchBookingById()">
+                Search
+              </button>
+            </div>
+          </div>
+          <div class="hidden" id="booking-card-placeholder">
+            <div class="booking-card">
+              <div class="booking-card-info">
+                <div class="card-header">
+                  <div>
+                    <strong>APARTMENT ID:#</strong
+                    ><span class="card-title" id="apartmentID"></span>
+                    <p class="card-meta">
+                      <span
+                        class="material-symbols-outlined"
+                        style="font-size: 14px"
+                        >confirmation_number</span
+                      >
+                      Booking ID:#<strong id="bookingID"></strong>
+                    </p>
+                  </div>
+                  <span class="badge badge-completed">ACTIVE LEASE</span>
+                </div>
+                <div class="card-grid">
+                  <div class="card-grid-item">
+                    <p>Customer ID:#<span id="customerID"></span></p>
+                  </div>
+                  <div class="card-grid-item" style="text-align: right">
+                    <p>Total Due</p>
+                    <p
+                      id="initialTotalDueAmount"
+                      style="color: var(--primary); font-weight: 700"
+                    ></p>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <span id="card-dates"></span>
+                  <p>period Fee:<strong id="card-rent"></strong></p>
+                  <strong id="paymentDetails"></strong>
+                </div>
+              </div>
+            </div>
+          </div>
+          <form class="return-form hidden" id="returnForm">
+            <input id="returnID" type="hidden" value="" />
+            <input id="userID" type="hidden" value="1" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="label">Actual Return Date</label>
+                <input
+                  class="input-field"
+                  id="actualReturnDate"
+                  required=""
+                  type="date"
+                />
+              </div>
+              <div class="form-group">
+                <label class="label">Additional Charges ($)</label>
+                <input
+                  class="input-field"
+                  id="additionalCharges"
+                  step="0"
+                  type="number"
+                  value="0"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="label">Final Check Notes</label>
+              <textarea
+                class="input-field"
+                id="finalCheckNotes"
+                placeholder="Describe property condition, keys returned, etc..."
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="label">Actual Total Due Amount ($)</label>
+                <input
+                  class="input-field"
+                  id="actualTotalDueAmount"
+                  required=""
+                  step="1"
+                  type="number"
+                  value="0"
+                />
+              </div>
+              <div class="form-group">
+                <label class="label">Total Remaining ($)</label>
+                <input
+                  class="input-field"
+                  id="totalRemaining"
+                  required=""
+                  step="1"
+                  type="number"
+                  value="0"
+                />
+              </div>
+            </div>
+            <div class="form-grid"></div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="label">Refund Amount ($)</label>
+                <input
+                  class="input-field"
+                  id="totalRefundedAmount"
+                  required=""
+                  step="1"
+                  type="number"
+                  value="0"
+                />
+              </div>
+            </div>
+            <div>
+              <button
+                class="btn-primary"
+                style="width: 100%; justify-content: center"
+                type="submit"
+              >
+                Complete Return &amp; Close Ledger
+              </button>
+            </div>
+          </form>
+          <div class="placeholder-state" id="search-prompt">
+            <div class="placeholder-icon">
+              <span class="material-symbols-outlined" style="font-size: 30px"
+                >location_searching</span
+              >
+            </div>
+            <p>Enter a Booking ID above to load rental details</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span
+        class="material-symbols-outlined"
+        id="toastIcon"
+        style="color: #51df8e"
+      >
+        check_circle
+      </span>
+      <span id="toastMessage" style="font-size: 14px; font-weight: 500">
+        Operation successful
+      </span>
+    </div>
+    <!-- JS -->
+    <script src="JS/ApartmentReturns.js"></script>
+    <script src="JS/layout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LuxeLedger | Secure Login</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/Login.css" />
+  </head>
+  <body>
+    <div class="bg-accents">
+      <div class="accent-1"></div>
+      <div class="accent-2"></div>
+    </div>
+    <main>
+      <div class="login-container">
+        <div class="branding">
+          <div class="logo-box">
+            <span class="material-symbols-outlined">domain</span>
+          </div>
+          <h1 class="brand-name">LuxeLedger</h1>
+          <p class="brand-tagline">
+            The Architectural Standard for Property Management
+          </p>
+        </div>
+        <div class="login-card">
+          <form action="#" method="POST">
+            <div class="form-group">
+              <label class="label" for="userID">User ID</label>
+              <div class="input-wrapper">
+                <span class="material-symbols-outlined input-icon">person</span>
+                <input
+                  class="input-field"
+                  id="userID"
+                  name="userID"
+                  placeholder="Enter your User ID"
+                  type="text"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="label" for="password">Password</label>
+              <div class="input-wrapper">
+                <span class="material-symbols-outlined input-icon">lock</span>
+                <input
+                  class="input-field"
+                  id="password"
+                  name="password"
+                  placeholder="••••••••"
+                  type="password"
+                />
+                <button class="password-toggle" type="button">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </div>
+            </div>
+            <label class="remember-me">
+              <input class="checkbox" type="checkbox" />
+              <span class="remember-text">Remember this device</span>
+            </label>
+            <button class="login-button" type="submit" onclick="login()">
+              Login
+              <span class="material-symbols-outlined">arrow_right_alt</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-content">
+        <div class="footer-info">
+          © 2024 LuxeLedger Digital. All rights reserved.
+        </div>
+        <div class="footer-links">
+          <a class="footer-link" href="#">Privacy Policy</a>
+          <a class="footer-link" href="#">Terms of Service</a>
+          <a class="footer-link" href="#">Help Center</a>
+        </div>
+      </div>
+    </footer>
+    <div class="decorative-image">
+      <img
+        alt="Minimalist architectural blueprint"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMSEEf3ZUtDh6NCJvr582nTBla4Yx3C71pc7hWImvOR_XLBp5al9A6I1_7Ri9-uM3QdJfyOvxbx1sjmECjCZTJ9W1S-lCt6kq7Shw6f9THwLg614s6kDTS1AOm7Z-s-8RezjsDnm98ul8Xn0-Y_aqVKRFeHb94S2wshLY_O-PLmuByXcWCe5SstBq-7qCuvS3BHN2GjXhBfcO2dS5nZz1deZ1PYKYbO6JDKr-sAao2qWj-_1GT2Z4_hWnLQGKLOOjmZ28AzmbVRTT5"
+      />
+    </div>
+  </body>
+</html>

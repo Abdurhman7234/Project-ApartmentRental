@@ -1,0 +1,202 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Skyline Pro | Buildings Management</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/Building.css" />
+  </head>
+  <body>
+    <div id="sidebar"></div>
+
+    <!-- Header Shell -->
+    <header class="header">
+      <div class="search-container">
+        <span class="material-symbols-outlined">search</span>
+        <input
+          class="search-input"
+          id="searchBuilding"
+          placeholder="Search building records..."
+          type="text"
+        />
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+        <div class="user-profile">
+          <img
+            alt="Admin"
+            class="avatar"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwWRU9bWTiNMVdauB-ipOKhigZB8McR7eEoAHJr7ZbwV2ljgamzqACQvsMSMo-ShC8bkrKphARKvim8NjrZPfNJaXiJwxx9gUtmGr29AzTE85fmjEg6O2s3BIjujT85RKd7MA2jT9VOKU8q8tXPqB6Dk6YXfYCcjz8lgyipA7tLLOTQvC_70SqBFfrFKfE2Cb7BMm3tdSReaD8F1GZF_2fudFbpCwB8_Lqlwfbj3YV2BJvJBfejZXxQyWqI260shr54wRBG7tBeffZ"
+          />
+          <span class="user-name">Admin</span>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main>
+      <div class="content-container">
+        <div class="page-header">
+          <div>
+            <h2>Buildings Management</h2>
+            <p>Review, update and manage your rental portfolio residents.</p>
+          </div>
+          <button class="btn-primary" onclick="openModal()">
+            <span class="material-symbols-outlined">add_home</span>
+            Add Building
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-responsive">
+            <table id="customerTable">
+              <thead>
+                <tr style="white-space: nowrap">
+                  <th>Building ID</th>
+                  <th>Building Name</th>
+                  <th>Floors Number</th>
+                  <th>Construction Year</th>
+                  <th>Total Apartments</th>
+                  <th>Location</th>
+                  <th style="text-align: right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="buildingTableBody">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <span class="material-symbols-outlined" style="font-size: 32px"
+                >group_off</span
+              >
+            </div>
+            <p style="font-weight: 500">No buildings found.</p>
+            <p style="font-size: 12px; color: #94a3b8">
+              Try adjusting your search or add a new record.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Modal Shell -->
+    <div class="modal-backdrop" id="buildingModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add New Building</h3>
+          <button class="icon-btn" onclick="closeModal()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="buildingForm">
+            <input id="buildingID" type="hidden" />
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Name</label>
+                <input
+                  class="form-input"
+                  id="name"
+                  placeholder="e.g. Julian Anderson"
+                  required=""
+                  type="text"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Floors Count</label>
+                <input
+                  class="form-input"
+                  id="floorsCount"
+                  placeholder="0"
+                  required=""
+                  type="Number"
+                />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Construction Year</label>
+                <input
+                  class="form-input"
+                  id="constructionYear"
+                  placeholder="2016"
+                  required=""
+                  type="tel"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Total Apartments</label>
+                <input
+                  class="form-input"
+                  id="totalApartments"
+                  placeholder="ID-0098234"
+                  required=""
+                  type="text"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location</label>
+                <input
+                  class="form-input"
+                  id="location"
+                  placeholder="irbid"
+                  required=""
+                  type="text"
+                />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                class="btn-secondary"
+                onclick="closeModal()"
+                type="button"
+              >
+                Cancel
+              </button>
+              <button
+                class="btn-primary"
+                style="flex: 1; justify-content: center"
+                type="submit"
+                id="SaveBuilding"
+              >
+                Save Building
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span
+        class="material-symbols-outlined"
+        id="toastIcon"
+        style="color: #51df8e"
+        >check_circle</span
+      >
+      <span id="toastMessage" style="font-size: 14px; font-weight: 500"
+        >Operation successful</span
+      >
+    </div>
+    <script src="JS/Building.js"></script>
+    <script src="JS/layout.js"></script>
+  </body>
+</html>

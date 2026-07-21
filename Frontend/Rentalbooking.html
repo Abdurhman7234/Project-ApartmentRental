@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Skyline Pro | Rental Bookings Management</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/Rentalbooking.css" />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div id="sidebar"></div>
+    <!-- Header -->
+    <header class="header">
+      <div class="search-container">
+        <span class="material-symbols-outlined">search</span>
+        <input
+          class="search-input"
+          id="searchBooking"
+          placeholder="Search booking records..."
+          type="text"
+        />
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+        <div class="user-profile">
+          <img
+            alt="Admin"
+            class="avatar"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwWRU9bWTiNMVdauB-ipOKhigZB8McR7eEoAHJr7ZbwV2ljgamzqACQvsMSMo-ShC8bkrKphARKvim8NjrZPfNJaXiJwxx9gUtmGr29AzTE85fmjEg6O2s3BIjujT85RKd7MA2jT9VOKU8q8tXPqB6Dk6YXfYCcjz8lgyipA7tLLOTQvC_70SqBFfrFKfE2Cb7BMm3tdSReaD8F1GZF_2fudFbpCwB8_Lqlwfbj3YV2BJvJBfejZXxQyWqI260shr54wRBG7tBeffZ"
+          />
+          <span class="user-name">Admin</span>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main>
+      <div class="content-container">
+        <div class="page-header">
+          <div>
+            <h2>Rental Bookings Management</h2>
+            <p>Review, update and manage apartment rental bookings.</p>
+          </div>
+          <button class="btn-primary" onclick="openModal()">
+            <span class="material-symbols-outlined">add</span>
+            Add Booking
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-responsive">
+            <table id="bookingTable">
+              <thead>
+                <tr style="white-space: nowrap">
+                  <th>Booking ID</th>
+                  <th>Customer ID</th>
+                  <th>Apartment ID</th>
+                  <th>End Date</th>
+                  <th>Total Due</th>
+                  <th>Period Fee</th>
+                  <th>Payment Details</th>
+                  <th>Active</th>
+                  <th style="text-align: right; padding: 16px 56px">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingTableBody">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <span class="material-symbols-outlined" style="font-size: 32px"
+                >group_off</span
+              >
+            </div>
+            <p style="font-weight: 500">No bookings found.</p>
+            <p style="font-size: 12px; color: #94a3b8">
+              Try adjusting your search or add a new record.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <!-- Modal -->
+    <div class="modal-overlay" id="bookingModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Add Rental Booking</h2>
+            <p>Initiate a new lease agreement in the ledger</p>
+          </div>
+          <button
+            style="color: #ffffff"
+            class="icon-btn"
+            onclick="closeModal()"
+          >
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- Search -->
+          <section>
+            <label class="section-label">Section 1: Find Asset</label>
+            <div class="input-group">
+              <input
+                class="form-input"
+                id="apartmentID"
+                placeholder="Enter Apartment ID (e.g., APT-101)"
+                type="text"
+              />
+              <button
+                class="gradient-btn"
+                onclick="searchApartmentById()"
+                style="
+                  padding: 0.75rem 1.5rem;
+                  font-size: 0.875rem;
+                  box-shadow: none;
+                "
+              >
+                <span
+                  class="material-symbols-outlined"
+                  style="font-size: 1.125rem"
+                  >search</span
+                >
+                Verify
+              </button>
+            </div>
+          </section>
+          <!-- Asset Card -->
+          <section class="hidden" id="apartmentDisplaySection">
+            <label class="section-label">Section 2: Asset Details</label>
+            <div id="apartmentCardContainer"></div>
+          </section>
+          <!-- Form -->
+          <form class="form-section opacity-40" id="bookingForm">
+            <input id="bookingID" type="hidden" />
+            <label class="section-label" style="margin-bottom: 0"
+              >Section 3: Booking Configuration</label
+            >
+            <div class="grid-2">
+              <div>
+                <label class="field-label">User ID</label>
+                <input class="form-input" id="userID" required="" type="text" />
+              </div>
+              <div>
+                <label class="field-label">Customer ID</label>
+                <input
+                  class="form-input"
+                  id="customerID"
+                  required=""
+                  type="text"
+                />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Booking Type</label>
+                <select class="form-select" id="bookingType">
+                  <option value="1">Monthly</option>
+                  <option value="2">Daily</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Rental Price</label>
+                <input
+                  class="form-input"
+                  id="rentalPrice"
+                  required=""
+                  type="number"
+                />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Start Date</label>
+                <input
+                  class="form-input"
+                  id="startDate"
+                  required=""
+                  type="date"
+                />
+              </div>
+              <div>
+                <label class="field-label">End Date</label>
+                <input
+                  class="form-input"
+                  id="endDate"
+                  required=""
+                  type="date"
+                />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <label class="field-label">Period Fee ($)</label>
+                <input
+                  class="form-input"
+                  id="periodFee"
+                  required=""
+                  type="number"
+                />
+              </div>
+              <div>
+                <label class="field-label">Initial Total Due ($)</label>
+                <input
+                  class="form-input"
+                  id="initialTotalDueAmount"
+                  required=""
+                  type="number"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">Initial Check Notes</label>
+              <textarea
+                class="form-textarea"
+                id="initialCheckNotes"
+                placeholder="Describe property condition at handover..."
+                rows="2"
+              ></textarea>
+            </div>
+            <div>
+              <label class="field-label">Payment Details</label>
+              <textarea
+                class="form-textarea"
+                id="paymentDetails"
+                placeholder="CC, Wire, or Bank Transfer info..."
+                rows="2"
+              ></textarea>
+            </div>
+            <div class="modal-footer">
+              <button
+                class="btn-secondary"
+                onclick="closeModal()"
+                type="button"
+              >
+                Cancel
+              </button>
+              <button
+                class="btn-primary"
+                style="flex: 1; justify-content: center"
+                type="submit"
+                id="SaveBooking"
+              >
+                Confirm Booking
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+      <span
+        class="material-symbols-outlined"
+        id="toastIcon"
+        style="color: #51df8e"
+      >
+        check_circle
+      </span>
+      <span id="toastMessage" style="font-size: 14px; font-weight: 500">
+        Operation successful
+      </span>
+    </div>
+    <!-- JS -->
+    <script src="JS/RentalBooking.js"></script>
+    <script src="JS/layout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Apartments Management | Property Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/Apartment.css" />
+  </head>
+  <body>
+    <div id="sidebar"></div>
+    <header class="header">
+      <div class="search-bar">
+        <span class="material-symbols-outlined">search</span>
+        <input
+          id="globalSearch"
+          oninput="filterApartments()"
+          placeholder="Search apartments, building IDs..."
+          type="text"
+        />
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+        <button class="icon-btn">
+          <span class="material-symbols-outlined">settings</span>
+        </button>
+        <div class="user-avatar">JD</div>
+      </div>
+    </header>
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h2>Apartments Inventory</h2>
+          <p>Manage luxury units and portfolio performance</p>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active">All Units</button>
+          <button class="filter-btn">Available</button>
+          <button class="filter-btn">Rented</button>
+        </div>
+        <button class="btn-primary" onclick="openModal()">
+          <span class="material-symbols-outlined">person_add</span>
+          Add Apartment
+        </button>
+      </div>
+      <div class="apartment-grid" id="apartmentsGrid">
+        <!-- Rendered by JS -->
+      </div>
+      <div
+        id="emptyState"
+        style="display: none; text-align: center; padding: 5rem"
+      >
+        <span
+          class="material-symbols-outlined"
+          style="font-size: 4rem; color: var(--outline-variant)"
+          >holiday_village</span
+        >
+        <h3>No Apartments Found</h3>
+        <p style="color: var(--outline)">Try adjusting your search criteria.</p>
+      </div>
+    </main>
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalBackdrop">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add New Apartment</h3>
+          <button class="icon-btn" onclick="closeModal()">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="apartmentForm">
+            <input id="apartmentID" type="hidden" />
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Building Ref</label>
+                <input
+                  class="form-input"
+                  id="buildingID"
+                  placeholder="BLDG-001"
+                  required=""
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Type ID</label>
+                <input
+                  class="form-input"
+                  id="typeID"
+                  placeholder="Unit #102"
+                  required=""
+                />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">bedrooms</label>
+                <input
+                  class="form-input"
+                  id="bedrooms"
+                  placeholder="1"
+                  required=""
+                  type="number"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">bathrooms</label>
+                <input
+                  class="form-input"
+                  id="bathrooms"
+                  placeholder="Unit #102"
+                  required=""
+                  type="number"
+                />
+              </div>
+            </div>
+            <div
+              class="form-grid"
+              style="grid-template-columns: repeat(3, 1fr)"
+            >
+              <div class="form-group">
+                <label class="form-label">Size (m²)</label>
+                <input
+                  class="form-input"
+                  id="sizeM2"
+                  required=""
+                  type="number"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rent/Mo ($)</label>
+                <input
+                  class="form-input"
+                  id="rentPricePerMonth"
+                  required=""
+                  type="number"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rent/Day ($)</label>
+                <input
+                  class="form-input"
+                  id="rentPricePerDay"
+                  required=""
+                  type="number"
+                />
+              </div>
+            </div>
+            <div class="form-group full" style="margin-bottom: 1.5rem">
+              <label class="form-label">Description</label>
+              <textarea
+                class="form-textarea"
+                id="description"
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Amenities</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-label"
+                  ><input checked="" id="isAvailable" type="checkbox" />
+                  Available</label
+                >
+                <label class="checkbox-label"
+                  ><input id="hasBalcony" type="checkbox" /> Balcony</label
+                >
+                <label class="checkbox-label"
+                  ><input id="furnished" type="checkbox" /> Furnished</label
+                >
+                <label class="checkbox-label"
+                  ><input id="hasInternet" type="checkbox" /> Internet</label
+                >
+                <label class="checkbox-label"
+                  ><input id="parking" type="checkbox" /> Parking</label
+                >
+                <label class="checkbox-label"
+                  ><input id="elevator" type="checkbox" /> Elevator</label
+                >
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="saveApartment()">
+            Save Unit
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="JS/Apartment.js"></script>
+    <script src="JS/layout.js"></script>
+  </body>
+</html>
